@@ -1,11 +1,13 @@
 # SEO: что подготовлено и что проверить при запуске
 
+Актуальный подробный план и результаты проверки от 02.12.2026: [SEO-PLAN.md](../SEO-PLAN.md).
+
 Техническая основа реализована в `wp-content/themes/strojka/inc/seo.php`.
 
 - Уникальные Title и Description главной, услуг и вакансий. Поля ACF на страницах и услугах; главная — «Настроить → SEO и поисковые системы».
 - Чистые адреса: `/vakansii/`, `/uslugi/stroitelstvo-domov/`, `/uslugi/fundamenty-i-zemlyanye-raboty/`, `/uslugi/blagoustroystvo-uchastka/`.
 - Один canonical без параметров формы, Open Graph и карточки соцсетей.
-- JSON-LD: GeneralContractor, WebSite, WebPage, BreadcrumbList и Service. Нет вымышленных оценок и отзывов.
+- JSON-LD: Organization без вымышленного адреса (GeneralContractor после указания реального адреса), WebSite, WebPage, BreadcrumbList и Service. Нет вымышленных оценок и отзывов.
 - Стандартная карта WordPress `/wp-sitemap.xml`: страницы и услуги; без авторов, таксономий и страниц с `seo_noindex`.
 - Локальная индексация закрыта. Sitemap автоматически включается при открытии индексации в настройках WordPress.
 - Архивы, поиск, вложения, ошибки 404 и страницы результатов отправки формы помечаются noindex.

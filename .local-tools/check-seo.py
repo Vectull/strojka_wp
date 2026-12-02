@@ -59,7 +59,7 @@ $server->register_sitemaps();
 if (!$server->sitemaps_enabled()) { throw new Exception('Production sitemap disabled'); }
 $provider = $server->registry->get_provider('posts');
 $urls = $provider->get_url_list(1, 'strojka_service');
-if (count($urls) !== 3) { throw new Exception('Expected three services in sitemap'); }
+if (count($urls) !== count(strojka_services())) { throw new Exception('Service sitemap does not match published catalog'); }
 if ($server->registry->get_provider('users')) { throw new Exception('Authors must not be exposed'); }
 $id = wp_insert_post(['post_type'=>'strojka_service','post_status'=>'publish','post_title'=>'SEO_NOINDEX_TEST']);
 try {

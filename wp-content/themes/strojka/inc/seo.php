@@ -28,9 +28,20 @@ function strojka_seo_data() {
 }
 function strojka_seo_noindex() {
     return !get_option('blog_public') || is_search() || is_404() || is_archive() || is_attachment()
+        || (is_singular() && post_password_required())
         || (is_singular() && get_post_meta(get_queried_object_id(), 'seo_noindex', true))
         || isset($_GET['request']) || isset($_GET['application']) || isset($_GET['quick']);
 }
+// Redirect only public GET/HEAD requests, using the configured domain rather than the Host header.
+add_action('template_redirect', function () {
+    $home = wp_parse_url(home_url('/'));
+    if (($home['scheme'] ?? '') !== 'https' || is_ssl() || !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) { return; }
+    $path = $_SERVER['REQUEST_URI'] ?? '/';
+    if (!str_starts_with($path, '/') || str_starts_with($path, '//')) { $path = '/'; }
+    $authority = $home['host'] . (isset($home['port']) ? ':' . $home['port'] : '');
+    wp_safe_redirect('https://' . $authority . $path, 301, 'Lokus HTTPS');
+    exit;
+}, 1);
 add_action('acf/init', function () {
     acf_add_local_field_group(['key' => 'group_strojka_seo', 'title' => 'SEO страницы', 'fields' => [
         ['key' => 'field_strojka_seo_title', 'name' => 'seo_title', 'label' => 'Заголовок в поиске (Title)', 'type' => 'text', 'instructions' => 'Уникальный заголовок. Если пусто — формируется автоматически.'],
@@ -88,15 +99,29 @@ add_action('after_setup_theme', function () {
         if (is_singular('strojka_service')) { $graph[] = ['@type' => 'Service', 'name' => get_the_title(), 'description' => $seo['description'], 'url' => $seo['url'], 'provider' => ['@id' => $home . '#company'], 'areaServed' => 'Тула и Тульская область']; }
         echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>' . "\n";
     }, 3);
+    add_action('wp_head', function () {
+        if (is_front_page() || is_page('vakansii')) {
+            $asset = is_front_page() ? 'service-house.jpg' : 'service-build.jpg';
+            echo '<link rel="preload" as="image" fetchpriority="high" href="' . esc_url(get_template_directory_uri() . '/assets/' . $asset) . '">' . "\n";
+        }
+    }, 1);
+    add_action('send_headers', function () {
+        if (strojka_seo_noindex() && !headers_sent()) { header('X-Robots-Tag: noindex'); }
+    });
     add_filter('wp_sitemaps_post_types', function ($types) { return array_intersect_key($types, array_flip(['page', 'strojka_service'])); });
     add_filter('wp_sitemaps_taxonomies', '__return_empty_array');
     add_filter('wp_sitemaps_add_provider', function ($provider, $name) { return $name === 'users' ? false : $provider; }, 10, 2);
     add_filter('wp_sitemaps_posts_query_args', function ($args) {
+        $args['has_password'] = false;
         $args['meta_query'] = ['relation' => 'OR', ['key' => 'seo_noindex', 'compare' => 'NOT EXISTS'], ['key' => 'seo_noindex', 'value' => '1', 'compare' => '!=']];
         return $args;
     });
     add_filter('robots_txt', function ($output, $public) {
         if (!$public) { return "User-agent: *\nDisallow: /\n"; }
+        $prefix = trailingslashit(wp_parse_url(site_url('/'), PHP_URL_PATH) ?: '/');
+        $output = "User-agent: *\nDisallow: {$prefix}wp-admin/\nAllow: {$prefix}wp-admin/admin-ajax.php\n";
+        $server = wp_sitemaps_get_server();
+        if ($server->sitemaps_enabled()) { $output .= "\nSitemap: " . $server->index->get_index_url() . "\n"; }
         return $output;
     }, 10, 2);
 });

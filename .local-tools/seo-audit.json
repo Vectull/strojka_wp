@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-02",
+  "site": "https://cb502860-wordpress-hzc7l.tw1.ru",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Строительство домов в Туле и области — Локус",
+      "description": "Строительство домов, фундаменты и благоустройство в Туле и Тульской области. Согласование сметы, поэтапные работы и выезд инженера на участок.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/vakansii/",
+      "status": 200,
+      "title": "Вакансии — Локус",
+      "description": "Работа в строительстве в Туле и области: прорабы, кровельщики, бетонщики и монтажники. Условия работы и отклик на вакансию в Локус.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/vakansii/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/uslugi/stroitelstvo-domov/",
+      "status": 200,
+      "title": "Строительство домов под ключ в Туле и области — Локус",
+      "description": "Строительство домов под ключ в Туле и области. Обсуждение проекта, согласование состава работ и сметы. Оставьте заявку на консультацию в компании Локус.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/stroitelstvo-domov/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/fundamenty-i-zemlyanye-raboty/",
+      "status": 200,
+      "title": "Фундамент-плита под ключ в Туле — Локус",
+      "description": "Устройство монолитной фундаментной плиты в Туле и области. Подготовка участка, согласование проекта и расчёт сметы на фундамент под ключ.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/fundamenty-i-zemlyanye-raboty/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/blagoustroystvo-uchastka/",
+      "status": 200,
+      "title": "Благоустройство участка в Туле — Локус",
+      "description": "Благоустройство участков в Туле и области: мощение дорожек, дренаж, водоотведение и обустройство территории. Консультация и расчёт сметы.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/blagoustroystvo-uchastka/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/krovelnye-raboty/",
+      "status": 200,
+      "title": "Кровельные работы в Туле и области — Локус",
+      "description": "Кровельные работы в Туле и Тульской области. Обсуждение конструкции крыши, материалов и сметы. Консультация по кровле в компании Локус.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/krovelnye-raboty/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/stroitelstvo-srubov/",
+      "status": 200,
+      "title": "Строительство срубов под ключ в Туле — дома и бани | Локус",
+      "description": "Строительство домов и бань из сруба в Туле и области. Обсудим проект, комплектацию и этапы строительства. Расчёт сметы в компании Локус.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/stroitelstvo-srubov/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/teplyy-shov/",
+      "status": 200,
+      "title": "Тёплый шов в Туле — герметизация и утепление сруба | Локус",
+      "description": "Тёплый шов для деревянных домов и бань в Туле и области. Герметизация и утепление швов сруба, обсуждение объёма работ и расчёт стоимости.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/teplyy-shov/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/spil-derevev/",
+      "status": 200,
+      "title": "Спил деревьев в Туле — валка, обрезка и корчевание | Локус",
+      "description": "Спил и валка деревьев, обрезка и корчевание пней в Туле и области. Обсуждение задачи по фотографиям участка и согласование состава работ.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/spil-derevev/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/uslugi/betonnaya-ploshchadka-pod-avtomobil/",
+      "status": 200,
+      "title": "Бетонная площадка под автомобиль в Туле — Локус",
+      "description": "Устройство бетонной площадки под автомобиль в Туле и области. Обсуждение размеров, нагрузки и основания. Расчёт сметы на парковку из бетона.",
+      "h1": 1,
+      "canonical": "https://cb502860-wordpress-hzc7l.tw1.ru/uslugi/betonnaya-ploshchadka-pod-avtomobil/",
+      "images_without_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    }
+  ],
+  "robots": "User-agent: *\nDisallow: /\n",
+  "sitemap_status": 404,
+  "http_redirect": {
+    "code": 301,
+    "destination": "https://cb502860-wordpress-hzc7l.tw1.ru/"
+  }
+}

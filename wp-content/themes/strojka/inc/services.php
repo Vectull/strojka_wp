@@ -20,6 +20,8 @@ add_action('acf/init', function () {
             ['key' => 'field_strojka_extra_value', 'name' => 'service_extra_value', 'label' => 'Дополнительная строка: значение', 'type' => 'text'],
             ['key' => 'field_strojka_tag', 'name' => 'service_tag', 'label' => 'Надпись над заголовком', 'type' => 'text'],
             ['key' => 'field_strojka_image', 'name' => 'service_image', 'label' => 'Изображение', 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'medium', 'instructions' => 'Если не выбрано, используется иллюстрация дома.'],
+            ['key' => 'field_strojka_illustration', 'name' => 'service_illustration', 'label' => 'Иллюстрация без фотографии', 'type' => 'select', 'choices' => ['' => 'Дом', 'trees' => 'Деревья', 'seal' => 'Тёплый шов', 'cabin' => 'Сруб', 'concrete' => 'Бетонная площадка', 'roof' => 'Кровля']],
+            ['key' => 'field_strojka_source_url', 'name' => 'service_source_url', 'label' => 'Исходное объявление (для редактора)', 'type' => 'url'],
             ['key' => 'field_strojka_description', 'name' => 'service_description', 'label' => 'Описание', 'type' => 'textarea', 'rows' => 3, 'new_lines' => ''],
             ['key' => 'field_strojka_features', 'name' => 'service_features', 'label' => 'Список работ', 'type' => 'textarea', 'rows' => 4, 'new_lines' => '', 'instructions' => 'Каждый пункт — с новой строки.'],
             ['key' => 'field_strojka_button', 'name' => 'service_button', 'label' => 'Текст кнопки', 'type' => 'text', 'default_value' => 'Обсудить проект'],
@@ -38,4 +40,9 @@ add_action('acf/save_post', function ($post_id) {
 
 function strojka_services() {
     return get_posts(['post_type' => 'strojka_service', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']]);
+}
+function strojka_service_illustration($id) {
+    $name = get_post_meta($id, 'service_illustration', true);
+    $asset = in_array($name, ['trees', 'seal', 'cabin', 'concrete', 'roof'], true) ? 'service-' . $name . '.svg' : 'house.svg';
+    return get_template_directory_uri() . '/assets/' . $asset;
 }

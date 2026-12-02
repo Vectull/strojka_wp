@@ -5,6 +5,7 @@ require_once get_template_directory() . '/inc/facts.php';
 require_once get_template_directory() . '/inc/careers.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/company.php';
+require_once get_template_directory() . '/inc/analytics.php';
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -17,6 +18,8 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('strojka-carousel', get_template_directory_uri() . '/assets/carousel.css', ['strojka'], filemtime(get_template_directory() . '/assets/carousel.css'));
     wp_enqueue_script('strojka-carousel', get_template_directory_uri() . '/assets/carousel.js', [], filemtime(get_template_directory() . '/assets/carousel.js'), true);
     wp_enqueue_style('strojka-header', get_template_directory_uri() . '/assets/header.css', ['strojka-carousel'], filemtime(get_template_directory() . '/assets/header.css'));
+    wp_enqueue_style('strojka-mobile-menu', get_template_directory_uri() . '/assets/mobile-menu.css', ['strojka-header'], filemtime(get_template_directory() . '/assets/mobile-menu.css'));
+    wp_enqueue_script('strojka-mobile-menu', get_template_directory_uri() . '/assets/mobile-menu.js', [], filemtime(get_template_directory() . '/assets/mobile-menu.js'), true);
     wp_enqueue_style('strojka-careers', get_template_directory_uri() . '/assets/careers.css', ['strojka'], filemtime(get_template_directory() . '/assets/careers.css'));
     wp_enqueue_script('strojka-careers', get_template_directory_uri() . '/assets/careers.js', [], filemtime(get_template_directory() . '/assets/careers.js'), true);
     wp_enqueue_style('strojka-contact', get_template_directory_uri() . '/assets/contact.css', ['strojka'], filemtime(get_template_directory() . '/assets/contact.css'));
@@ -33,6 +36,9 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_style('strojka-jobs', get_template_directory_uri() . '/assets/jobs.css', ['strojka-contact'], filemtime(get_template_directory() . '/assets/jobs.css'));
     }
 });
+add_filter('nav_menu_item_id', function ($id, $item, $args) {
+    return ($args->menu_id ?? '') === 'mobile-nav-list' ? 'mobile-menu-item-' . $item->ID : $id;
+}, 10, 3);
 add_action('customize_register', function ($customizer) {
     foreach (['office_note' => ['Уточнение адреса офиса', ''], 'warehouse' => ['Адрес базы спецтехники', ''], 'warehouse_note' => ['Описание базы', ''], 'emergency' => ['Дополнительный режим работы', '']] as $key => $item) {
         $customizer->add_setting('strojka_' . $key, ['default' => $item[1], 'sanitize_callback' => 'sanitize_text_field']);

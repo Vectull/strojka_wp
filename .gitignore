@@ -4,6 +4,7 @@
 !/.gitattributes
 !/.htaccess
 !/README.md
+!/SEO-PLAN.md
 !/start-local.ps1
 !/router.php
 !/check-local.py
