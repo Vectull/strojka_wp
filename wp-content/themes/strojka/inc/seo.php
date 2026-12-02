@@ -5,7 +5,7 @@ function strojka_external_seo() {
     return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION') || defined('SEOPRESS_VERSION');
 }
 function strojka_seo_data() {
-    $brand = get_theme_mod('strojka_brand', 'ТУЛАСТРОЙГРУПП');
+    $brand = get_theme_mod('strojka_brand', 'Локус');
     $id = get_queried_object_id();
     $url = is_front_page() ? home_url('/') : (is_singular() ? get_permalink($id) : home_url('/'));
     $title = is_front_page() ? get_theme_mod('strojka_seo_title', 'Строительство домов в Туле и области — ' . $brand) : get_the_title($id) . ' — ' . $brand;
@@ -41,7 +41,7 @@ add_action('acf/init', function () {
 });
 add_action('customize_register', function ($customizer) {
     $customizer->add_section('strojka_seo', ['title' => 'SEO и поисковые системы']);
-    foreach (['title' => ['Title главной', 'Строительство домов в Туле и области — ТУЛАСТРОЙГРУПП'], 'description' => ['Description главной', 'Строительство домов, фундаменты и благоустройство в Туле и Тульской области. Согласование сметы, поэтапные работы и выезд инженера на участок.'], 'yandex_verify' => ['Код подтверждения Яндекс Вебмастера', ''], 'google_verify' => ['Код подтверждения Google Search Console', '']] as $key => $item) {
+    foreach (['title' => ['Title главной', 'Строительство домов в Туле и области — Локус'], 'description' => ['Description главной', 'Строительство домов, фундаменты и благоустройство в Туле и Тульской области. Согласование сметы, поэтапные работы и выезд инженера на участок.'], 'yandex_verify' => ['Код подтверждения Яндекс Вебмастера', ''], 'google_verify' => ['Код подтверждения Google Search Console', '']] as $key => $item) {
         $customizer->add_setting('strojka_seo_' . $key, ['default' => $item[1], 'sanitize_callback' => 'sanitize_text_field']);
         $customizer->add_control('strojka_seo_' . $key, ['label' => $item[0], 'section' => 'strojka_seo', 'type' => $key === 'description' ? 'textarea' : 'text']);
     }
@@ -73,7 +73,14 @@ add_action('after_setup_theme', function () {
         }
         if (is_404() || is_search() || is_archive()) { return; }
         $home = home_url('/');
-        $business = ['@type' => 'GeneralContractor', '@id' => $home . '#company', 'name' => $seo['brand'], 'url' => $home, 'image' => get_template_directory_uri() . '/assets/service-house.jpg', 'telephone' => get_theme_mod('strojka_phone', '+7 (4872) 75-30-20'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => get_theme_mod('strojka_address', 'г. Тула, ул. Советская 47'), 'addressLocality' => 'Тула', 'addressCountry' => 'RU'], 'areaServed' => 'Тула и Тульская область'];
+        $business = ['@type' => 'GeneralContractor', '@id' => $home . '#company', 'name' => $seo['brand'], 'url' => $home, 'image' => get_template_directory_uri() . '/assets/service-house.jpg', 'telephone' => get_theme_mod('strojka_phone', '+7 999 389-77-00'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => get_theme_mod('strojka_address', ''), 'addressLocality' => 'Тула', 'addressCountry' => 'RU'], 'areaServed' => 'Тула и Тульская область'];
+        $business['email'] = sanitize_email(get_theme_mod('strojka_email', 'kursroman@yandex.ru'));
+        $business['legalName'] = get_theme_mod('strojka_legal_name', 'ИП Курсиков Роман Александрович');
+        $business['taxID'] = get_theme_mod('strojka_inn', '710406672915');
+        if (!get_theme_mod('strojka_address', '')) {
+            $business['@type'] = 'Organization';
+            unset($business['address']);
+        }
         $graph = [$business, ['@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => $seo['brand'], 'inLanguage' => 'ru-RU'], ['@type' => 'WebPage', '@id' => $seo['url'] . '#webpage', 'url' => $seo['url'], 'name' => $seo['title'], 'description' => $seo['description'], 'isPartOf' => ['@id' => $home . '#website'], 'inLanguage' => 'ru-RU']];
         if (!is_front_page()) {
             $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => $home], ['@type' => 'ListItem', 'position' => 2, 'name' => get_the_title(), 'item' => $seo['url']]]];

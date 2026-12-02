@@ -39,9 +39,11 @@ document.querySelectorAll('[data-yandex-map]').forEach(container => {
             if (finished) return;
             const office = result.geoObjects.get(0);
             if (!office) return fail();
-            office.options.set('preset', 'islands#orangeDotIcon');
-            map.geoObjects.add(office);
-            map.setCenter(office.geometry.getCoordinates(), 16);
+            if (container.dataset.regionOnly !== '1') {
+              office.options.set('preset', 'islands#orangeDotIcon');
+              map.geoObjects.add(office);
+            }
+            map.setCenter(office.geometry.getCoordinates(), container.dataset.regionOnly === '1' ? 10 : 16);
             finished = true;
             clearTimeout(timeout);
           }, fail);

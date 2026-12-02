@@ -16,5 +16,6 @@
 !/wp-content/themes/strojka/
 /.local-tools/*.png
 /.local-tools/__pycache__/
+/.local-tools/timeweb*
 **/__pycache__/
 *.pyc

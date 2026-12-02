@@ -1,8 +1,8 @@
 <?php
 $careers_page = get_page_by_path('vakansii');
 $careers_id = $careers_page ? $careers_page->ID : 0;
-$kicker = get_post_meta($careers_id, 'careers_kicker', true) ?: 'Работа в ТулаСтройГрупп';
-$title = get_post_meta($careers_id, 'careers_title', true) ?: 'Ищем мастеров в строительный трест Тулы';
+$kicker = get_post_meta($careers_id, 'careers_kicker', true) ?: 'Работа в Локус';
+$title = get_post_meta($careers_id, 'careers_title', true) ?: 'Ищем мастеров в команду «Локус»';
 $description = get_post_meta($careers_id, 'careers_description', true) ?: 'Открыт набор на объекты в г. Тула и области: прорабы, кровельщики, монолитчики-бетонщики, арбористы, монтажники деревянных конструкций. Белая оплата каждую неделю, профессиональный инструмент Hilti/Makita, спецодежда и доставка до объекта.';
 $tags = preg_split('/\R/u', get_post_meta($careers_id, 'careers_tags', true) ?: "З/П от 85 000 до 160 000 ₽\nОплата без задержек\nИногородним жильё", -1, PREG_SPLIT_NO_EMPTY);
 $application_status = sanitize_key($_GET['application'] ?? '');

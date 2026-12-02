@@ -4,6 +4,7 @@ require_once get_template_directory() . '/inc/services.php';
 require_once get_template_directory() . '/inc/facts.php';
 require_once get_template_directory() . '/inc/careers.php';
 require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/company.php';
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -27,12 +28,13 @@ add_action('wp_enqueue_scripts', function () {
     }
     wp_enqueue_style('strojka-footer', get_template_directory_uri() . '/assets/footer.css', ['strojka'], filemtime(get_template_directory() . '/assets/footer.css'));
     wp_enqueue_style('strojka-seo', get_template_directory_uri() . '/assets/seo.css', ['strojka-contact'], filemtime(get_template_directory() . '/assets/seo.css'));
+    wp_enqueue_style('strojka-company', get_template_directory_uri() . '/assets/company.css', ['strojka-footer', 'strojka-contact'], filemtime(get_template_directory() . '/assets/company.css'));
     if (is_page('vakansii')) {
         wp_enqueue_style('strojka-jobs', get_template_directory_uri() . '/assets/jobs.css', ['strojka-contact'], filemtime(get_template_directory() . '/assets/jobs.css'));
     }
 });
 add_action('customize_register', function ($customizer) {
-    foreach (['office_note' => ['Уточнение адреса офиса', 'БЦ «Европейский», офис 304'], 'warehouse' => ['Адрес базы спецтехники', 'г. Тула, Новомосковское шоссе, 12'], 'warehouse_note' => ['Описание базы', 'Склад бетона, пиломатериалов и ангар техники'], 'emergency' => ['Дополнительный режим работы', 'Аварийные арбористы: круглосуточно']] as $key => $item) {
+    foreach (['office_note' => ['Уточнение адреса офиса', ''], 'warehouse' => ['Адрес базы спецтехники', ''], 'warehouse_note' => ['Описание базы', ''], 'emergency' => ['Дополнительный режим работы', '']] as $key => $item) {
         $customizer->add_setting('strojka_' . $key, ['default' => $item[1], 'sanitize_callback' => 'sanitize_text_field']);
         $customizer->add_control('strojka_' . $key, ['label' => $item[0], 'section' => 'strojka_contacts']);
     }
@@ -41,7 +43,7 @@ add_action('customize_register', function ($customizer) {
     $customizer->add_control('strojka_yandex_maps_key', ['label' => 'API-ключ Яндекс Карт', 'description' => 'Ключ JavaScript API. Без ключа отображается виджет Яндекс Карт. Адрес берётся из поля «Адрес».', 'section' => 'strojka_contacts']);
     $customizer->add_setting('strojka_footer_description', ['default' => 'Генеральный подрядчик полного цикла. Инженерное проектирование и капитальное строительство объектов в Туле, Новомосковске, Алексине, Щёкино и на всей территории Тульской области.', 'sanitize_callback' => 'sanitize_textarea_field']);
     $customizer->add_control('strojka_footer_description', ['label' => 'Описание компании в футере', 'type' => 'textarea', 'section' => 'strojka_contacts']);
-    foreach (['phone' => ['Телефон', '+7 (4872) 75-30-20'], 'region' => ['Регион работы', 'Тула и Тульская область'], 'brand' => ['Название в шапке', 'ТУЛАСТРОЙГРУПП'], 'tagline' => ['Подпись под логотипом', 'Строительный трест Тулы и ТО'], 'address' => ['Адрес', 'г. Тула, ул. Советская 47'], 'hours' => ['Режим работы', 'Ежедневно 8:00 – 21:00'], 'phone_note' => ['Подпись под телефоном', 'Прямая линия инженеров'], 'availability' => ['Статус в шапке', 'Дежурный инженер на связи'], 'season' => ['Метка строительного сезона', 'Строительный сезон · Тула и ТО'], 'sro' => ['Строка СРО (пусто — скрыть)', '']] as $key => $item) {
+    foreach (['phone' => ['Телефон', '+7 999 389-77-00'], 'region' => ['Регион работы', 'Тула и Тульская область'], 'brand' => ['Название в шапке', 'Локус'], 'tagline' => ['Подпись под логотипом', 'Строительство домов в Туле и области'], 'address' => ['Адрес', ''], 'hours' => ['Режим работы', ''], 'phone_note' => ['Подпись под телефоном', 'Прямая линия инженеров'], 'availability' => ['Статус в шапке', 'Дежурный инженер на связи'], 'season' => ['Метка строительного сезона', 'Строительный сезон · Тула и ТО'], 'sro' => ['Строка СРО (пусто — скрыть)', '']] as $key => $item) {
         $customizer->add_setting('strojka_' . $key, ['default' => $item[1], 'sanitize_callback' => 'sanitize_text_field']);
         $customizer->add_control('strojka_' . $key, ['label' => $item[0], 'section' => 'strojka_contacts']);
     }
