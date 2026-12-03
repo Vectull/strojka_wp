@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="20 20 170 68" role="img" aria-label="Локус">
+  <g fill="none" stroke="#20231f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 75h51M46 57l24-22q3-3 6 0l32 32M55 49v20q0 6-7 6"/>
+  </g>
+  <circle cx="94" cy="71" r="4.7" fill="#b16a43"/>
+  <text x="110" y="60" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#20231f">ЛОКУС</text>
+</svg>
