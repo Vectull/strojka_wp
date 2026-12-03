@@ -2,6 +2,12 @@
 <div class="services-carousel" role="region" aria-roledescription="карусель" aria-label="Наши услуги" data-carousel>
 <div class="catalog-heading"><div><p class="catalog-kicker"><span></span>Инженерный подход · Направлений: <?php echo esc_html(count($services)); ?></p><h2>Направления и услуги под ключ</h2><p class="catalog-description">От строительства дома до благоустройства участка. Согласуем смету, подберём материалы и организуем каждый этап работ.</p></div>
 <div class="carousel-controls" hidden><span class="carousel-status" aria-live="polite" aria-atomic="true"></span><button type="button" class="carousel-prev" aria-label="Предыдущая услуга" aria-controls="services-track"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><button type="button" class="carousel-next" aria-label="Следующая услуга" aria-controls="services-track"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"/></svg></button></div></div>
+<?php
+$has_generated_images = false;
+foreach ($services as $item) {
+    if (get_post_meta((int) get_post_meta($item->ID, 'service_image', true), '_strojka_service_photo_hash', true)) { $has_generated_images = true; break; }
+}
+if ($has_generated_images): ?><p class="catalog-image-note">В карточках использованы сгенерированные иллюстрации услуг.</p><?php endif; ?>
 <div class="carousel-viewport" tabindex="0" aria-label="Карточки услуг. Используйте кнопки или клавиши влево и вправо."><div class="carousel-track" id="services-track">
 <?php foreach ($services as $index => $service):
     $id = $service->ID;

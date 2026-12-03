@@ -22,10 +22,16 @@ foreach ($data['posts'] as $item) {
         $asset = basename($item['image_asset']);
         $upload = wp_upload_bits($asset, null, file_get_contents(get_template_directory() . '/assets/' . $asset));
         if ($upload['error']) { throw new Exception($upload['error']); }
-        $image = wp_insert_attachment(['post_mime_type' => 'image/jpeg', 'post_title' => $item['title'], 'post_status' => 'inherit'], $upload['file'], 0, true);
+        $mime = wp_check_filetype($asset)['type'];
+        if (!$mime) { throw new Exception('Unknown image format: ' . $asset); }
+        $image = wp_insert_attachment(['post_mime_type' => $mime, 'post_title' => $item['title'], 'post_status' => 'inherit'], $upload['file'], $id, true);
         if (is_wp_error($image)) { throw new Exception($image->get_error_message()); }
         wp_update_attachment_metadata($image, wp_generate_attachment_metadata($image, $upload['file']));
-        update_post_meta($image, '_wp_attachment_image_alt', $item['title']);
+        update_post_meta($image, '_wp_attachment_image_alt', $item['image_alt'] ?? $item['title']);
+        if (!empty($item['image_generated'])) {
+            update_post_meta($image, '_strojka_service_photo_hash', hash_file('sha256', $upload['file']));
+            wp_update_post(['ID' => $image, 'post_content' => 'Сгенерированная иллюстрация услуги. Не является фотографией выполненного объекта компании.']);
+        }
         update_field('field_strojka_image', $image, $id);
     }
 }

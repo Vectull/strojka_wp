@@ -13,7 +13,11 @@ foreach ($posts as $post) {
     $image_id = (int) get_post_meta($post->ID, 'service_image', true);
     if ($image_id) {
         $asset = basename(get_attached_file($image_id));
-        if (is_file(get_template_directory() . '/assets/' . $asset)) { $item['image_asset'] = $asset; }
+        if (is_file(get_template_directory() . '/assets/' . $asset)) {
+            $item['image_asset'] = $asset;
+            $item['image_alt'] = get_post_meta($image_id, '_wp_attachment_image_alt', true);
+            $item['image_generated'] = (bool) get_post_meta($image_id, '_strojka_service_photo_hash', true);
+        }
     }
     $result['posts'][] = $item;
 }

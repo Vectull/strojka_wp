@@ -21,7 +21,9 @@
                 "seo_description": "Строительство домов под ключ в Туле и области. Обсуждение проекта, согласование состава работ и сметы. Оставьте заявку на консультацию в компании Локус.",
                 "service_source_url": "https://www.avito.ru/schekino/predlozheniya_uslug/stroitelstvo_domov_pod_klyuch_8151979278"
             },
-            "image_asset": "service-house.jpg"
+            "image_asset": "service-photo-house.webp",
+            "image_alt": "Современный загородный дом с деревянной отделкой — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-8",
@@ -44,7 +46,9 @@
                 "seo_description": "Устройство монолитной фундаментной плиты в Туле и области. Подготовка участка, согласование проекта и расчёт сметы на фундамент под ключ.",
                 "service_source_url": "https://www.avito.ru/tula/predlozheniya_uslug/fundament_plita_pod_klyuch_8308350278"
             },
-            "image_asset": "service-build.jpg"
+            "image_asset": "service-photo-foundation.webp",
+            "image_alt": "Монолитная фундаментная плита на подготовленном участке — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-9",
@@ -66,7 +70,9 @@
                 "seo_title": "Благоустройство участка в Туле — Локус",
                 "seo_description": "Благоустройство участков в Туле и области: мощение дорожек, дренаж, водоотведение и обустройство территории. Консультация и расчёт сметы."
             },
-            "image_asset": "service-garden.jpg"
+            "image_asset": "service-photo-landscape.webp",
+            "image_alt": "Мощёная дорожка и озеленение загородного участка — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-22",
@@ -159,7 +165,10 @@
                 "seo_description": "Кровельные работы в Туле и Тульской области. Обсуждение конструкции крыши, материалов и сметы. Консультация по кровле в компании Локус.",
                 "service_button": "Обсудить проект",
                 "service_link": "#request"
-            }
+            },
+            "image_asset": "service-photo-roof.webp",
+            "image_alt": "Металлическая кровля загородного дома — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-36",
@@ -179,7 +188,10 @@
                 "seo_description": "Строительство домов и бань из сруба в Туле и области. Обсудим проект, комплектацию и этапы строительства. Расчёт сметы в компании Локус.",
                 "service_button": "Обсудить проект",
                 "service_link": "#request"
-            }
+            },
+            "image_asset": "service-photo-cabin.webp",
+            "image_alt": "Деревянный дом из округлого бревна — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-37",
@@ -199,7 +211,10 @@
                 "seo_description": "Тёплый шов для деревянных домов и бань в Туле и области. Герметизация и утепление швов сруба, обсуждение объёма работ и расчёт стоимости.",
                 "service_button": "Обсудить проект",
                 "service_link": "#request"
-            }
+            },
+            "image_asset": "service-photo-seal.webp",
+            "image_alt": "Герметизация межвенцового шва деревянного сруба — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-38",
@@ -219,7 +234,10 @@
                 "seo_description": "Спил и валка деревьев, обрезка и корчевание пней в Туле и области. Обсуждение задачи по фотографиям участка и согласование состава работ.",
                 "service_button": "Обсудить проект",
                 "service_link": "#request"
-            }
+            },
+            "image_asset": "service-photo-trees.webp",
+            "image_alt": "Арборист и распиленные стволы на участке — иллюстрация услуги",
+            "image_generated": true
         },
         {
             "source_key": "strojka-39",
@@ -239,7 +257,10 @@
                 "seo_description": "Устройство бетонной площадки под автомобиль в Туле и области. Обсуждение размеров, нагрузки и основания. Расчёт сметы на парковку из бетона.",
                 "service_button": "Обсудить проект",
                 "service_link": "#request"
-            }
+            },
+            "image_asset": "service-photo-concrete.webp",
+            "image_alt": "Бетонная площадка для автомобиля у загородного дома — иллюстрация услуги",
+            "image_generated": true
         }
     ],
     "theme_mods": {

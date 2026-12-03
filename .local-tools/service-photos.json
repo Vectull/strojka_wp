@@ -1,0 +1,50 @@
+[
+  {
+    "key": "house",
+    "slug": "stroitelstvo-domov",
+    "alt": "Современный загородный дом с деревянной отделкой — иллюстрация услуги",
+    "file": "service-photo-house.webp"
+  },
+  {
+    "key": "foundation",
+    "slug": "fundamenty-i-zemlyanye-raboty",
+    "alt": "Монолитная фундаментная плита на подготовленном участке — иллюстрация услуги",
+    "file": "service-photo-foundation.webp"
+  },
+  {
+    "key": "roof",
+    "slug": "krovelnye-raboty",
+    "alt": "Металлическая кровля загородного дома — иллюстрация услуги",
+    "file": "service-photo-roof.webp"
+  },
+  {
+    "key": "cabin",
+    "slug": "stroitelstvo-srubov",
+    "alt": "Деревянный дом из округлого бревна — иллюстрация услуги",
+    "file": "service-photo-cabin.webp"
+  },
+  {
+    "key": "seal",
+    "slug": "teplyy-shov",
+    "alt": "Герметизация межвенцового шва деревянного сруба — иллюстрация услуги",
+    "file": "service-photo-seal.webp"
+  },
+  {
+    "key": "trees",
+    "slug": "spil-derevev",
+    "alt": "Арборист и распиленные стволы на участке — иллюстрация услуги",
+    "file": "service-photo-trees.webp"
+  },
+  {
+    "key": "concrete",
+    "slug": "betonnaya-ploshchadka-pod-avtomobil",
+    "alt": "Бетонная площадка для автомобиля у загородного дома — иллюстрация услуги",
+    "file": "service-photo-concrete.webp"
+  },
+  {
+    "key": "landscape",
+    "slug": "blagoustroystvo-uchastka",
+    "alt": "Мощёная дорожка и озеленение загородного участка — иллюстрация услуги",
+    "file": "service-photo-landscape.webp"
+  }
+]
